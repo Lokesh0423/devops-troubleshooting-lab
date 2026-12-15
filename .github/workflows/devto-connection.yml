@@ -1,0 +1,23 @@
+name: DEV API connection
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/devto-connection.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify DEV authentication without publishing
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: |
+          set -eu
+          if [ -z "$DEVTO_API_KEY" ]; then
+            echo 'DEVTO_API_KEY is missing' >&2
+            exit 1
+          fi
+          curl --silent --show-error --fail --max-time 30 --output /dev/null --header "api-key: $DEVTO_API_KEY" --header 'Accept: application/vnd.forem.api-v1+json' https://dev.to/api/users/me
+          echo 'DEV API authentication successful'
