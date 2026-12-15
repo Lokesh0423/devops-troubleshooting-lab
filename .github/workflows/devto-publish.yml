@@ -1,0 +1,40 @@
+name: DEV article publisher
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 10 * * 3'
+  push:
+    paths:
+      - '.github/workflows/devto-publish.yml'
+permissions:
+  contents: read
+concurrency:
+  group: devto-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate CloudWatch lab
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          import sys
+          for args, code, values in [
+              (["--service", "orders"], 1, "[]"),
+              (["--service", "orders", "--environment", "staging"], 0, "[42, 48, 51]"),
+              (["--service", "orders", "--environment", "prod"], 1, "[]"),
+          ]:
+              result = subprocess.run([sys.executable, "labs/cloudwatch-metric-dimensions/query-metric.py", *args], capture_output=True, text=True)
+              assert result.returncode == code and result.stdout.strip() == "SIMULATED OrdersProcessed datapoints: " + values, result.stdout
+          print("All three local fixture checks passed")
+          PY
+      - name: Publish one queued article
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: python3 scripts/publish-devto.py
