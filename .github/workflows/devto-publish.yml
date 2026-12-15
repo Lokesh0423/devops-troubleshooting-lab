@@ -2,10 +2,7 @@ name: DEV article publisher
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 10 * * 3'
-  push:
-    paths:
-      - '.github/workflows/devto-publish.yml'
+    - cron: '0 10 * * *'
 permissions:
   contents: read
 concurrency:
