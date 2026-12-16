@@ -1,0 +1,5 @@
+# Kubernetes Deployment series
+
+| Episode | Topic | Verified lab | Commit | Validation | DEV queue status | Canonical DEV URL |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 | Deployment vs ReplicaSet vs Pod | [Selector and ownership lab](../../labs/kubernetes-deployments-01) | [Lab commit](https://github.com/Lokesh0423/devops-troubleshooting-lab/commit/0a028db89c50c67e4feb01f7ccdf2da71ff6a7bf) | Local static selector check passed for broken and corrected YAML. Cluster behavior is documented as expected. | Awaiting article queue | — |
