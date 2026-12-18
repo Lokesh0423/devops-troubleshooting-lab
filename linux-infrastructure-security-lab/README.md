@@ -59,6 +59,6 @@ The timer runs as the current lab account (which needs Docker access). It does n
 
 See [recovery runbook](docs/runbook.md) for fault handling, security validation and limitations. Local backup is not an offsite or encrypted backup. Keep secrets and backup files untracked. No AWS resources are provisioned.
 
-**Validation status:** Source files were parsed and shell scripts syntax-checked in a development environment. The Docker PostgreSQL runtime and Ubuntu Ansible execution require separate integration tests; no successful cloud or VM deployment is claimed.
+**Validation status (18 December 2026):** [GitHub Actions run #1](https://github.com/Lokesh0423/devops-troubleshooting-lab/actions/runs/50261257280) succeeded. Static and mock tests, Ansible syntax check, actual PostgreSQL 16 backup and isolated restore, source row preservation, corruption rejection and CI cleanup all passed at commit `859b799`. The Ansible playbook has not yet been executed against an Ubuntu VM; SSH hardening, patch application and user timer activation remain live-lab verification steps. No cloud or production deployment is claimed.
 
 Mocked control-flow test: `bash tests/test-backup-flow.sh` checks backup creation, checksum validation, isolated restore commands and cleanup; corrupted dumps and out-of-scope paths are rejected. This mock is not proof of actual database recovery.
