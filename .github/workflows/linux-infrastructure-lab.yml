@@ -1,0 +1,49 @@
+name: Linux infrastructure lab validation
+on:
+  push:
+    paths:
+      - 'linux-infrastructure-security-lab/**'
+      - '.github/workflows/linux-infrastructure-lab.yml'
+  pull_request:
+    paths:
+      - 'linux-infrastructure-security-lab/**'
+      - '.github/workflows/linux-infrastructure-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: linux-infrastructure-security-lab
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static and mocked checks
+        run: |
+          bash -n scripts/backup.sh scripts/restore-check.sh tests/test-backup-flow.sh
+          bash tests/test-backup-flow.sh
+      - name: Check Ansible syntax
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install ansible-core==2.18.6
+          .venv/bin/ansible-playbook -i ansible/inventory.example.ini ansible/site.yml --syntax-check
+      - name: Verify actual PostgreSQL backup and isolated restore
+        run: |
+          umask 077
+          printf 'POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 24)" > .env
+          docker compose up -d --wait --wait-timeout 120
+          backup=$(bash scripts/backup.sh)
+          bash scripts/restore-check.sh "$backup"
+          test "$(docker compose exec -T db psql -U lab_user -d orders -At -c "SELECT quantity FROM orders WHERE order_ref='LAB-001';")" = 2
+          printf 'corrupt\n' >> "$backup"
+          if bash scripts/restore-check.sh "$backup"; then
+            echo "Corrupted backup unexpectedly accepted" >&2
+            exit 1
+          fi
+      - name: Cleanup disposable CI lab
+        if: always()
+        run: |
+          docker compose down -v || true
+          rm -f .env
