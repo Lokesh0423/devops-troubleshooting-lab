@@ -1,0 +1,10 @@
+{
+  "title": "What to keep in a CI failure prompt",
+  "tags": [
+    "devops",
+    "ai",
+    "testing",
+    "cicd"
+  ],
+  "body_markdown": "The synthetic CI record contains a timeout and a fake token in free text. The timeout is useful diagnostic evidence. The free text stays out of the evidence packet.\n\nThis lab keeps the test ID and a recognized error code for one failed test. Run it from the lab directory with `python3 prepare-evidence.py`. The output is `[{\"test_id\": \"orders-health\", \"error_code\": \"timeout\"}]`. A local check verified that the fake token, an unknown code and the passing record were excluded.\n\nA prompt to try: “Summarize the observed failure. Separate the symptom from the cause. Give one follow-up check and say what evidence is missing.” A timeout alone leaves open whether the app, a dependency or the test deadline caused it.\n\nThe allowlist is specific to these synthetic records. No model or external endpoint was called.\n\n[Reproduce the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/ai-ci-evidence-packet)"
+}
