@@ -1,0 +1,8 @@
+[Unit]
+Description=Orders lab PostgreSQL backup
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/devops-troubleshooting-lab/linux-infrastructure-security-lab
+ExecStart=/bin/bash scripts/backup.sh
+UMask=0077

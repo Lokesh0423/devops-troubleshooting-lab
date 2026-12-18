@@ -1,0 +1,140 @@
+---
+- name: Configure an isolated Ubuntu Linux infrastructure lab
+  hosts: linux_lab
+  become: true
+  gather_facts: true
+  vars:
+    lab_confirm: false
+    lab_apply_security_patches: false
+  pre_tasks:
+    - name: Require explicit lab scope and supported OS
+      ansible.builtin.assert:
+        that:
+          - lab_confirm | bool
+          - ansible_distribution == 'Ubuntu'
+          - ansible_distribution_version == '24.04'
+          - ansible_connection | default('ssh') != 'local'
+        fail_msg: "Use a disposable Ubuntu 24.04 VM and pass lab_confirm=true. Never target a production host."
+  tasks:
+    - name: Install security maintenance tools
+      ansible.builtin.apt:
+        name:
+          - unattended-upgrades
+          - openssh-server
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+    - name: Ensure SSH drop-in directory exists
+      ansible.builtin.file:
+        path: /etc/ssh/sshd_config.d
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+    - name: Install and verify SSH policy
+      block:
+        - name: Configure limited lab SSH hardening
+          ansible.builtin.copy:
+            dest: /etc/ssh/sshd_config.d/00-lab-hardening.conf
+            owner: root
+            group: root
+            mode: '0644'
+            content: |
+              PermitRootLogin no
+              MaxAuthTries 4
+              LogLevel VERBOSE
+            backup: true
+          register: ssh_policy
+        - name: Validate full SSH configuration
+          ansible.builtin.command: /usr/sbin/sshd -t
+          changed_when: false
+          when: not ansible_check_mode
+        - name: Check effective SSH settings
+          ansible.builtin.command: /usr/sbin/sshd -T
+          register: ssh_effective
+          changed_when: false
+          when: not ansible_check_mode
+        - name: Assert root login disabled
+          ansible.builtin.assert:
+            that:
+              - "'permitrootlogin no' in ssh_effective.stdout_lines"
+          when: not ansible_check_mode
+      rescue:
+        - name: Restore prior fragment when available
+          ansible.builtin.copy:
+            src: "{{ ssh_policy.backup_file }}"
+            dest: /etc/ssh/sshd_config.d/00-lab-hardening.conf
+            remote_src: true
+            owner: root
+            group: root
+            mode: '0644'
+          when: ssh_policy is defined and ssh_policy.backup_file is defined
+        - name: Remove newly created fragment if validation failed
+          ansible.builtin.file:
+            path: /etc/ssh/sshd_config.d/00-lab-hardening.conf
+            state: absent
+          when: ssh_policy is defined and ssh_policy.changed and ssh_policy.backup_file is not defined
+        - name: Stop before SSH reload
+          ansible.builtin.fail:
+            msg: "SSH configuration verification failed; review from VM console."
+    - name: Create journald drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/journald.conf.d
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+    - name: Configure bounded persistent journal storage
+      ansible.builtin.copy:
+        dest: /etc/systemd/journald.conf.d/60-lab-retention.conf
+        content: |
+          [Journal]
+          Storage=persistent
+          SystemMaxUse=200M
+          MaxRetentionSec=14day
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Restart journald
+      when: not ansible_check_mode
+    - name: Restrict unattended upgrade origins to Ubuntu security updates
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/99-lab-security-only
+        owner: root
+        group: root
+        mode: '0644'
+        content: |
+          #clear Unattended-Upgrade::Allowed-Origins;
+          #clear Unattended-Upgrade::Origins-Pattern;
+          Unattended-Upgrade::Allowed-Origins { "${distro_id}:${distro_codename}-security"; };
+          Unattended-Upgrade::Automatic-Reboot "false";
+    - name: Preview security upgrades
+      ansible.builtin.command: unattended-upgrade --dry-run --verbose
+      changed_when: false
+      when: not ansible_check_mode
+    - name: Apply security updates only when authorized
+      ansible.builtin.command: unattended-upgrade --verbose
+      when: lab_apply_security_patches | bool and not ansible_check_mode
+    - name: Enable periodic security patching only when authorized
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        owner: root
+        group: root
+        mode: '0644'
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
+        backup: true
+      when: lab_apply_security_patches | bool
+    - name: Report reboot requirement without rebooting
+      ansible.builtin.stat:
+        path: /var/run/reboot-required
+      register: reboot_needed
+    - name: Report maintenance actions
+      ansible.builtin.debug:
+        msg: "Reboot required={{ reboot_needed.stat.exists }}. Review SSH settings, keep console access, and reload SSH manually."
+  handlers:
+    - name: Restart journald
+      ansible.builtin.systemd_service:
+        name: systemd-journald
+        state: restarted
