@@ -1,0 +1,10 @@
+{
+  "title": "Scaling a Deployment without changing its Pod template",
+  "tags": [
+    "kubernetes",
+    "devops",
+    "containers",
+    "tutorial"
+  ],
+  "body_markdown": "A Deployment can go from two replicas to three without changing its Pod template. That distinction helps when checking whether a change was a scale operation or a rollout.\n\nIn this lab, two YAML fixtures differ only in `spec.replicas`. The local check printed `Replica count: 2 -> 3` and `Selector and Pod template unchanged`. A check with a changed container image was rejected.\n\nThe Deployment manages a ReplicaSet, which maintains the desired Pods. On a disposable cluster, you can scale the Deployment and watch a deleted Pod get replaced. The cluster exercise is documented in the lab and was not run for this check. The same controller model applies on EKS, which was not contacted.\n\n[Reproduce the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/kubernetes-deployments-03) · [Kubernetes Deployment docs](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)"
+}

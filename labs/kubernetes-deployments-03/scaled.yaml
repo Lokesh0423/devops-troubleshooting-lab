@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: series-scale
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: series-scale
+  template:
+    metadata:
+      labels:
+        app: series-scale
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.28-alpine
