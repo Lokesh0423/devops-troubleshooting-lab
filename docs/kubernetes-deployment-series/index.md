@@ -11,5 +11,5 @@
 | Episode | Berlin date | Source | Status |
 | --- | --- | --- | --- |
 | 02 | 2026-12-17 | [Deployment YAML lab](../../labs/kubernetes-deployments-02) | [Published on LinkedIn](https://linkedin.com/feed/update/urn:li:share:7539340058412277760) at 15:45 CET with a GitHub lab link. |
-| 03 | 2026-12-19 | [DEV article](https://dev.to/lokesh0423/scaling-a-deployment-without-changing-its-pod-template-nn6) | Scheduled for 19:00 CET, Metricool ID 475543235. Publication pending. |
+| 03 | 2026-12-19 | [DEV article](https://dev.to/lokesh0423/scaling-a-deployment-without-changing-its-pod-template-nn6) | [Published on LinkedIn](https://linkedin.com/feed/update/urn:li:share:7540115749730811904). Scheduled for 19:00 CET, Metricool ID 475543235. |
 | AI CI evidence | 2026-12-20 | [DEV article](https://dev.to/lokesh0423/what-to-keep-in-a-ci-failure-prompt-41ld) | Scheduled for 10:00 CET, Metricool ID 475541754. Publication pending. |
