@@ -5,6 +5,7 @@
 | 01 | Deployment vs ReplicaSet vs Pod | [Selector and ownership lab](../../labs/kubernetes-deployments-01) | [Lab commit](https://github.com/Lokesh0423/devops-troubleshooting-lab/commit/0a028db89c50c67e4feb01f7ccdf2da71ff6a7bf) | Local static selector check passed for broken and corrected YAML. Cluster behavior is documented as expected. | Awaiting article queue | — |
 | 02 | Deployment YAML | [Replica count field types](../../labs/kubernetes-deployments-02) | [Lab commit](https://github.com/Lokesh0423/devops-troubleshooting-lab/commit/c9401f10612bff7d679185d5b85b20ebae65c4ce) | Local field check rejects quoted replicas and accepts an integer. Server dry-run is documented as expected. | Awaiting article queue | — |
 | 03 | Scaling and self-healing | [Scale and Pod template lab](../../labs/kubernetes-deployments-03) | [Lab commit](https://github.com/Lokesh0423/devops-troubleshooting-lab/commit/eed9469c07aedc956d2ad1c52d0804ce23f457c8) | Local fixture comparison passed for 2 → 3 replicas and rejected a changed image. Cluster exercise was not run. | Published | [DEV article](https://dev.to/lokesh0423/scaling-a-deployment-without-changing-its-pod-template-nn6) |
+| 04 | Rolling updates (2026-12-21) | [Rolling update lab](../../labs/kubernetes-deployments-04) | [Lab commit](https://github.com/Lokesh0423/devops-troubleshooting-lab/commit/0686a64380765aec120470d7ddc14ede26b2b6dc) | Static fixture check accepted the image change with surge 1 and unavailable 0. Unchanged template and looser budget rejected. | Queued | — |
 
 ## LinkedIn sharing log
 
