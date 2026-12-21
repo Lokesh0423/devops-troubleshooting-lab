@@ -1,0 +1,10 @@
+{
+  "title": "What maxSurge and maxUnavailable allow during a Kubernetes rollout",
+  "tags": [
+    "kubernetes",
+    "devops",
+    "containers",
+    "tutorial"
+  ],
+  "body_markdown": "Both Deployment manifests asked for three replicas. The image change still made them a rollout pair because it changed the Pod template.\n\nThe local check accepted the new image with a surge allowance of one and an unavailable allowance of zero. It rejected an unchanged template and a fixture that allowed one unavailable replica.\n\nThe Deployment coordinates two ReplicaSets. The new one adds Pods, and readiness affects when capacity is available to scale down the old one. The local check inspected only the files. The cluster exercise and EKS were not run.\n\n[Reproduce the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/kubernetes-deployments-04) · [Kubernetes rolling update documentation](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment)"
+}
