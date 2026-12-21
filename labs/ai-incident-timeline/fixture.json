@@ -1,0 +1,28 @@
+{
+  "events": [
+    {
+      "id": "E1",
+      "time": "09:02Z",
+      "text": "Synthetic dashboard detects HTTP 503s."
+    },
+    {
+      "id": "E2",
+      "time": "09:05Z",
+      "text": "Synthetic health check returns HTTP 200."
+    }
+  ],
+  "claims": [
+    {
+      "text": "The health check returned HTTP 200 at 09:05Z.",
+      "evidence": [
+        "E2"
+      ]
+    },
+    {
+      "text": "A database restart caused recovery.",
+      "evidence": [
+        "E3"
+      ]
+    }
+  ]
+}
