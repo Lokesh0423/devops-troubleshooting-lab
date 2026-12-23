@@ -1,0 +1,10 @@
+{
+  "title": "The incident looked 63 minutes long until the timestamps were normalized",
+  "tags": [
+    "devops",
+    "ai",
+    "incidentmanagement",
+    "testing"
+  ],
+  "body_markdown": "The recovery timestamp said 10:03 and the alert said 09:00. They looked 63 minutes apart. The recovery timestamp was UTC+1, so the actual gap in this synthetic fixture was three minutes.\n\nThe lab normalizes the offsets before preparing the timeline for an AI-assisted review. The check placed the alert first and rejected a timestamp without an offset. It used synthetic data, called no model, and does not correct clock skew or verify incident causality.\n\n[Run the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/ai-timestamp-normalization)"
+}
