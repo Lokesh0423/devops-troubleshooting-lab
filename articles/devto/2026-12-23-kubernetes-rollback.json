@@ -1,0 +1,10 @@
+{
+  "title": "Check the old Pod template before undoing a Kubernetes rollout",
+  "tags": [
+    "kubernetes",
+    "devops",
+    "containers",
+    "tutorial"
+  ],
+  "body_markdown": "The updated manifest pointed readiness at /missing-health. The previous manifest checked /. If that change stalls a rollout, the revision history gives you a way to inspect what you are restoring before you run undo.\n\nThe local fixture check accepted the template with the original probe path and rejected the updated template as a recovery candidate. The drill follows this path: working template → changed probe → inspect prior revision → undo → verify the restored path. The check compared files only. Kubernetes, HTTP behavior and EKS were not tested.\n\n[Reproduce the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/kubernetes-deployments-05) · [Kubernetes rollback docs](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment)"
+}
