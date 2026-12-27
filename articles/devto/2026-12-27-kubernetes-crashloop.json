@@ -1,0 +1,10 @@
+{
+  "title": "The container exited with 78 before it could start HTTP",
+  "tags": [
+    "kubernetes",
+    "devops",
+    "troubleshooting",
+    "containers"
+  ],
+  "body_markdown": "The startup process exited with status 78 and printed `APP_MODE must be serve`. The good and bad Deployment manifests use the same image and startup script. Changing `APP_MODE` from `typo` to `serve` was enough for the shell check to reach the server startup line.\n\nThe sequence is Deployment → container startup → config check → exit or start. In a disposable cluster, inspect the previous container log after a restart to see why it exited. The local test ran only the startup guard. It did not start HTTP or run Kubernetes or EKS.\n\n[Reproduce the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/kubernetes-deployments-06) · [Kubernetes container restarts](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-restarts)"
+}

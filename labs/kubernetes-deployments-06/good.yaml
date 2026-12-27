@@ -1,0 +1,50 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "crashloop-config"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "crashloop-config"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "crashloop-config"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "web",
+            "image": "busybox:1.37.0",
+            "command": [
+              "/bin/sh",
+              "-eu",
+              "-c"
+            ],
+            "args": [
+              "mkdir -p /www\nprintf '%s\\n' ok > /www/index.html\nif [ \"${APP_MODE:-}\" != \"serve\" ]; then\n  printf '%s\\n' 'APP_MODE must be serve' >&2\n  exit 78\nfi\nprintf '%s\\n' 'Starting HTTP server'\nexec httpd -f -p 8080 -h /www"
+            ],
+            "env": [
+              {
+                "name": "APP_MODE",
+                "value": "serve"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/",
+                "port": 8080
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
