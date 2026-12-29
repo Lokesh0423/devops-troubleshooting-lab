@@ -1,0 +1,10 @@
+{
+  "title": "The CI run went green and the first failure almost disappeared",
+  "tags": [
+    "devops",
+    "ai",
+    "cicd",
+    "testing"
+  ],
+  "body_markdown": "The final CI result was green, but the orders check failed on its first attempt. A summary built from only the latest result would lose that detail.\n\nThis lab groups synthetic records by check and orders them by attempt number. The assertion verified that the retried check ended in a pass while retaining failed attempt 1. The check that passed immediately had no failed attempts.\n\nThe fixture simulates evidence preparation for an AI-assisted review. No model or CI service was called. A retry alone doesn't explain the failure or prove the test is flaky.\n\n[Reproduce the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/ai-retry-grouping)"
+}

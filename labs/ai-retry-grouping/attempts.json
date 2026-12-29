@@ -1,0 +1,17 @@
+[
+  {
+    "check": "checkout",
+    "attempt": 1,
+    "result": "passed"
+  },
+  {
+    "check": "orders",
+    "attempt": 2,
+    "result": "passed"
+  },
+  {
+    "check": "orders",
+    "attempt": 1,
+    "result": "failed"
+  }
+]
