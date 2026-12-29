@@ -1,0 +1,10 @@
+{
+  "title": "The application never started because the image tag was wrong",
+  "tags": [
+    "kubernetes",
+    "devops",
+    "troubleshooting",
+    "containers"
+  ],
+  "body_markdown": "The Deployment asked for a BusyBox tag that was absent from the lab inventory. That points to an image pull problem before the application starts. The fix changes only the tag.\n\nThe local check read both manifests against a synthetic registry inventory. It reported the bad reference as missing and the corrected reference as present. This is a fixture check. No registry request, Kubernetes rollout, or EKS test was performed.\n\nThe image pull path is Deployment → Pod → kubelet → registry. A disposable cluster exercise shows where to look for pull errors in Pod events and how to confirm the new container starts once the image reference is fixed.\n\n[Reproduce the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/kubernetes-deployments-07) · [Kubernetes image pull documentation](https://kubernetes.io/docs/concepts/containers/images/#imagepullbackoff)"
+}
