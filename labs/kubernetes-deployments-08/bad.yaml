@@ -1,0 +1,79 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "probe-lab"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "probe-lab"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "probe-lab"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "node:22-alpine",
+            "command": [
+              "node",
+              "/lab/server.cjs"
+            ],
+            "ports": [
+              {
+                "name": "http",
+                "containerPort": 8080
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "app",
+                "mountPath": "/lab",
+                "readOnly": true
+              }
+            ],
+            "startupProbe": {
+              "httpGet": {
+                "path": "/startupz",
+                "port": "http"
+              },
+              "periodSeconds": 2,
+              "failureThreshold": 10
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/readyz",
+                "port": "http"
+              },
+              "periodSeconds": 2,
+              "failureThreshold": 1
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/readyz",
+                "port": "http"
+              },
+              "periodSeconds": 2,
+              "failureThreshold": 3
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "app",
+            "configMap": {
+              "name": "probe-app"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
