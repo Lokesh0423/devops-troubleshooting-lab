@@ -1,0 +1,10 @@
+{
+  "title": "A dependency outage made both Kubernetes probes return 503",
+  "tags": [
+    "kubernetes",
+    "devops",
+    "troubleshooting",
+    "sre"
+  ],
+  "body_markdown": "The dependency flag went down and both probes returned HTTP 503. The HTTP server was still responding. The problem was in the Deployment: liveness used the readiness endpoint, so a dependency outage could trigger container restarts.\n\nThe fix changes the liveness path from `/readyz` to `/livez` in the lab manifest. Readiness still checks the simulated dependency. Startup has its own endpoint so Kubernetes can wait for initialization before running the other probes.\n\nThe loopback HTTP test made the difference visible: during the same simulated outage, readiness stayed at 503 while liveness returned 200. After the dependency recovered, all three endpoints returned 200.\n\nDiagram in words: startup succeeds, then the kubelet can check readiness and liveness. Readiness affects Service endpoint eligibility. Repeated liveness failures can restart the container.\n\nThe test used controlled application state and real local HTTP requests. It did not run a kubelet, observe a Kubernetes restart, or test EKS. The lab includes commands and expected output for a disposable cluster.\n\n[Run the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/kubernetes-deployments-08) · [Kubernetes probe documentation](https://kubernetes.io/docs/concepts/workloads/pods/probes/)\n"
+}
