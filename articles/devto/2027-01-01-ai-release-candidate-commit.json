@@ -1,0 +1,10 @@
+{
+  "title": "The build passed, but it was built from the wrong commit",
+  "tags": [
+    "devops",
+    "ai",
+    "cicd",
+    "testing"
+  ],
+  "body_markdown": "The mock AI release review picked build-41 because its CI status was green. That build came from a different commit than the one the release requested.\n\nThe local guard looks up the candidate by build ID, compares its commit with the requested commit, and checks its CI status. For build-41 it printed HOLD and exited 1. Build-42 passed from the requested commit and returned MATCH with exit 0. The test suite also covered a missing build, an ambiguous ID, and a matching build whose CI failed.\n\nA green status is evidence about the build it belongs to. Before using an AI-generated recommendation, look up the build ID and check the commit in the release request. The script only compares synthetic records. No model was called, no artifact was authenticated, and no deployment was performed.\n\n[Run the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/ai-release-candidate-commit)"
+}
