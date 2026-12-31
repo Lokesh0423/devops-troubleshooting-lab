@@ -285,3 +285,7 @@ These are recorded local results, not live telemetry or a new fault-injection te
 5. Switched to local `main`, pulled the merged change and confirmed a clean working tree.
 
 [Inspect the merge commit](https://github.com/Lokesh0423/devops-troubleshooting-lab/commit/b2697e6f87c4ec945a4e70576b778fa2d6492057).
+
+## AWS troubleshooting labs
+
+See the [AWS contributions index](docs/aws-contributions.md) for selected labs and their test evidence.
