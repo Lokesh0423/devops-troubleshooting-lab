@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: memory-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: memory-lab
+  template:
+    metadata:
+      labels:
+        app: memory-lab
+    spec:
+      containers:
+        - name: worker
+          image: python:3.12-alpine
+          env:
+            - name: PAYLOAD_MIB
+              value: "48"
+          command:
+            - python
+            - -u
+            - -c
+            - |
+              import os
+              import time
+
+              size = int(os.environ["PAYLOAD_MIB"]) * 1024**2
+              payload = bytearray(size)
+              for offset in range(0, size, os.sysconf("SC_PAGE_SIZE")):
+                  payload[offset] = 1
+              print(f"allocated and touched {size // 1024**2} MiB")
+              if os.environ.get("LAB_ONCE") != "1":
+                  while True:
+                      time.sleep(60)
+          resources:
+            requests:
+              memory: 24Mi
+            limits:
+              memory: 32Mi
