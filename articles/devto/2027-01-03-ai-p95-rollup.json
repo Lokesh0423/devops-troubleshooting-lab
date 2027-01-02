@@ -1,0 +1,10 @@
+{
+  "title": "An incident summary averaged two p95s and missed the tail",
+  "tags": [
+    "devops",
+    "ai",
+    "observability",
+    "sre"
+  ],
+  "body_markdown": "The mock incident summary reported a p95 of 550 ms for GET /orders. That looked plausible because it sat between the two regional p95s, 100 ms and 1,000 ms. West handled 100 requests in the fixture. East handled 10.\n\nThe lab checks the claim by combining counts at each exact latency. The 105th request out of 110 landed at 800 ms using the nearest-rank method. The script held the 550 ms claim and accepted 800 ms against the same fixture.\n\nIf a summary reports one p95 for multiple regions, check how the underlying measurements were combined. This exercise used synthetic request counts for one route and time window. It called no AI model or monitoring backend and made no estimate from real histogram buckets.\n\n[Run the lab](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/ai-p95-rollup)"
+}

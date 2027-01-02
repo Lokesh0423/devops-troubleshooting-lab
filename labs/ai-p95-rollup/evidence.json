@@ -1,0 +1,14 @@
+{
+  "route": "GET /orders",
+  "window_utc": "10:00–10:05 UTC",
+  "regions": {
+    "west": [
+      {"latency_ms": 100, "count": 96},
+      {"latency_ms": 400, "count": 4}
+    ],
+    "east": [
+      {"latency_ms": 800, "count": 5},
+      {"latency_ms": 1000, "count": 5}
+    ]
+  }
+}
