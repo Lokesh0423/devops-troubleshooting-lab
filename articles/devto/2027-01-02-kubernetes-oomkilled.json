@@ -1,0 +1,10 @@
+{
+  "title": "A 48 MiB worker hit a 32 MiB memory cap",
+  "tags": [
+    "kubernetes",
+    "devops",
+    "troubleshooting",
+    "sre"
+  ],
+  "body_markdown": "The worker was configured to allocate 48 MiB at startup, but the Deployment set a 32 MiB container memory limit. Its 24 MiB memory request was a separate scheduling input.\n\nA local checker ran the worker embedded in both manifests under Linux process address-space caps. At 32 MiB the worker raised MemoryError and exited 1. At 96 MiB it allocated and touched 48 MiB and exited 0. The checker confirmed the limit was the only manifest change.\n\nThe two paths in words: Kubernetes accounts for the request when placing the Pod. At runtime the container is subject to its memory limit. The local process cap demonstrated the allocation mismatch; it did not reproduce a Kubernetes cgroup kill or verify EKS.\n\nIn a cluster, inspect the container's last termination reason when a Pod keeps restarting. Raise a limit only after looking at memory use and the workload's required headroom.\n\n[Reproduce episode 09](https://github.com/Lokesh0423/devops-troubleshooting-lab/tree/main/labs/kubernetes-deployments-09) \u00b7 [Kubernetes resource management](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)"
+}
